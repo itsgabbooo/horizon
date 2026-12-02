@@ -74,7 +74,8 @@ cargo run --locked --profile fast -p horizon-game --bin horizon-client
 On Windows, run `pwsh -File tools/play-fast.ps1` from the checkout. This
 builds the game at reduced priority with three Cargo jobs and reuses incremental
 artifacts on later runs. It can reuse resources already prepared by the Horizon
-Launcher, or you can pass `-Resources PATH`. Use `-BuildOnly` to compile
+Launcher, preferring its packed asset cache for faster startup. You can also
+pass `-Resources PATH`. Use `-BuildOnly` to compile
 without opening the game. The first launch seeds a separate instance under
 `.local/fast-play` with VSync, a 60 FPS cap, and shorter chunk distances.
 

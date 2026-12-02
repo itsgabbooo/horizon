@@ -21,11 +21,16 @@ if (!$BuildOnly) {
             $installed = Join-Path $env:APPDATA 'horizon-launcher/versions'
             if (Test-Path -LiteralPath $installed -PathType Container) {
                 $cached = Get-ChildItem -LiteralPath $installed -Directory |
-                    Sort-Object LastWriteTime -Descending |
-                    ForEach-Object { Join-Path $_.FullName $relativeResources } |
-                    Where-Object { Test-Path -LiteralPath (Join-Path $_ 'horizon-resources.json') -PathType Leaf } |
+                    Where-Object {
+                        $manifest = Join-Path $_.FullName "$relativeResources/horizon-resources.json"
+                        Test-Path -LiteralPath $manifest -PathType Leaf
+                    } |
+                    Sort-Object -Descending -Property {
+                        $packed = Join-Path $_.FullName "$relativeResources/horizon-data.bin"
+                        Test-Path -LiteralPath $packed -PathType Leaf
+                    }, LastWriteTime |
                     Select-Object -First 1
-                if ($cached) { $Resources = $cached }
+                if ($cached) { $Resources = Join-Path $cached.FullName $relativeResources }
             }
         }
     }
