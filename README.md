@@ -59,7 +59,8 @@
 
 ### Requirements
 - **Minecraft: Java Edition:** A legal copy (version 26.3). Assets and models are built from your local installation.
-- **Rust Toolchain:** 2021 edition (Rust 1.85+ recommended).
+- **Rust Toolchain:** Rust 1.95 or later. On Windows, the MSVC toolchain also
+  requires the C++ workload and Windows SDK from Visual Studio Build Tools.
 
 ### Running
 ```bash
