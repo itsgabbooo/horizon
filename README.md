@@ -67,12 +67,16 @@
 git clone https://github.com/ItsDavloooDev/horizon.git
 cd horizon
 
-# Build with the fast development profile
-cargo build --profile fast -p horizon-client
-
 # Launch into the game
-cargo run --profile fast -p horizon-client
+cargo run --locked --profile fast -p horizon-game --bin horizon-client
 ```
+
+On Windows, run `pwsh -File tools/play-fast.ps1` from the checkout. This
+builds the game at reduced priority with three Cargo jobs and reuses incremental
+artifacts on later runs. It can reuse resources already prepared by the Horizon
+Launcher, or you can pass `-Resources PATH`. Use `-BuildOnly` to compile
+without opening the game. The first launch seeds a separate instance under
+`.local/fast-play` with VSync, a 60 FPS cap, and shorter chunk distances.
 
 *In-game:* Press **Right Shift** anytime to access the Lunar HUD Layout Editor and configure your widgets!
 
