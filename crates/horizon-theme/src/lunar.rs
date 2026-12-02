@@ -102,6 +102,6 @@ pub fn chroma_rgba(offset: f32, speed: f32, time_secs: f32) -> u32 {
 }
 
 /// The Lunar Client crescent moon icon SVG.
-pub const LUNAR_CRESCENT_SVG: &str = r#"<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+pub const LUNAR_CRESCENT_SVG: &str = r##"<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C14.05 22 15.96 21.38 17.56 20.31C13.24 19.38 10.05 15.54 10.05 10.92C10.05 7.15 12.18 3.87 15.34 2.24C14.28 2.08 13.15 2 12 2Z" fill="#17EAD9"/>
-</svg>"#;
+</svg>"##;
